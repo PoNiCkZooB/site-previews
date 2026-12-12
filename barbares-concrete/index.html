@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbare's Concrete Company | Concrete Driveways in Raleigh, NC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: clip; scroll-behavior: smooth; }
+    :root {
+      --bg-page: #f1f0eb;
+      --bg-card: #ffffff;
+      --bg-dark: #16181c;
+      --brand-blue: #0068b0;
+      --brand-blue-dark: #00528c;
+      --brand-taupe: #80745b;
+      --ink: #1a1b1e;
+      --muted: #585752;
+      --line: rgba(26, 27, 30, 0.12);
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      --r: 8px;
+    }
+    body {
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    .wrap { width: min(100% - 40px, 1160px); margin-inline: auto; }
+
+    h1, h2, .brand-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      margin: 0;
+      letter-spacing: 0.02em;
+    }
+    h1 { font-size: clamp(30px, 3.8vw, 48px); line-height: 1.15; color: var(--ink); }
+    h2 { font-size: clamp(24px, 2.8vw, 34px); line-height: 1.2; color: var(--ink); }
+    h3 { font-size: 19px; font-weight: 700; margin: 0 0 8px; }
+    .eyebrow { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-blue); margin: 0 0 8px; }
+    .muted { color: var(--muted); }
+
+    /* Preview bar */
+    .preview-note {
+      background: var(--bg-dark); color: #f1f0eb; text-align: center;
+      font-size: 13px; padding: 8px 16px;
+    }
+
+    /* Header (сохраняет их классическую эстетику + адаптив под мобилу) */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--bg-card); border-bottom: 1px solid var(--line);
+    }
+    .header-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0; gap: 16px;
+    }
+    .brand-title {
+      font-size: clamp(20px, 2.4vw, 30px);
+      color: var(--brand-taupe);
+      text-decoration: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .header-contact { display: flex; align-items: center; gap: 16px; }
+    .phone-link {
+      font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; white-space: nowrap;
+    }
+    .nav-bar {
+      background: var(--brand-blue); color: #ffffff;
+    }
+    .nav-list {
+      display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0;
+    }
+    .nav-list a {
+      display: block; padding: 11px 20px; text-decoration: none;
+      font-family: var(--font-display); font-size: 14px; letter-spacing: 0.04em;
+      border-right: 1px solid rgba(255,255,255,0.16); transition: background 150ms;
+    }
+    .nav-list a:hover { background: var(--brand-blue-dark); }
+    .menu-btn {
+      display: none; min-height: 40px; padding: 0 14px; border: 1px solid var(--line);
+      background: var(--bg-page); border-radius: var(--r); font-weight: 700; cursor: pointer;
+    }
+    @media (max-width: 820px) {
+      .nav-bar { display: none; }
+      .nav-bar.is-open { display: block; }
+      .nav-list { flex-direction: column; }
+      .nav-list a { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); }
+      .phone-link { display: none; }
+      .menu-btn { display: inline-flex; align-items: center; }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 0 22px; border-radius: var(--r);
+      font-family: var(--font-body); font-size: 15px; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: 150ms;
+    }
+    .btn-primary { background: var(--brand-blue); color: #ffffff; }
+    .btn-primary:hover { background: var(--brand-blue-dark); }
+    .btn-outline { background: var(--bg-card); color: var(--ink); border-color: var(--line); }
+    .btn-outline:hover { border-color: var(--ink); }
+
+    /* Hero */
+    .hero { padding: 36px 0 48px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px; align-items: center; }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 24px; } }
+    .hero-photo {
+      border-radius: var(--r); overflow: hidden; border: 4px solid var(--bg-card);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.08); aspect-ratio: 16 / 10;
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .trust-strip {
+      margin-top: 28px; background: var(--bg-card); border: 1px solid var(--line);
+      border-radius: var(--r); padding: 18px 24px;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: center;
+    }
+    @media (max-width: 780px) { .trust-strip { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .trust-strip { grid-template-columns: 1fr; } }
+    .trust-item strong { display: block; font-size: 16px; color: var(--ink); }
+    .trust-item span { font-size: 13px; color: var(--muted); }
+
+    /* Sections */
+    .section { padding: 56px 0; }
+    .section-white { background: var(--bg-card); border-block: 1px solid var(--line); }
+    .section-head { margin-bottom: 28px; max-width: 680px; }
+
+    /* Services */
+    .services-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    @media (max-width: 760px) { .services-grid { grid-template-columns: 1fr; } }
+    .service-card {
+      background: var(--bg-page); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .service-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+    .service-card__body { padding: 22px; }
+
+    .specs-banner {
+      margin-top: 28px; background: #1c242d; color: #f6f5f1;
+      border-radius: var(--r); padding: 26px 28px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
+    }
+    @media (max-width: 760px) { .specs-banner { grid-template-columns: 1fr; } }
+    .specs-banner strong { display: block; font-size: 17px; color: #ffffff; margin-bottom: 4px; }
+    .specs-banner p { margin: 0; font-size: 14px; color: #c7cdd4; }
+    .scope-note {
+      margin-top: 14px; font-size: 13px; color: var(--muted);
+      border-left: 3px solid var(--brand-taupe); padding-left: 12px;
+    }
+
+    /* Gallery */
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 640px) { .gallery-grid { grid-template-columns: 1fr; } }
+    .gallery-item {
+      border-radius: var(--r); overflow: hidden; border: 3px solid var(--bg-card);
+      aspect-ratio: 4 / 3; background: #ddd;
+    }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 350ms ease; }
+    .gallery-item:hover img { transform: scale(1.03); }
+
+    /* About & Team */
+    .about-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: center; }
+    @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; } }
+    .team-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .team-card { background: var(--bg-page); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; text-align: center; padding-bottom: 10px; }
+    .team-card img { width: 100%; aspect-ratio: 1 / 1.05; object-fit: cover; margin-bottom: 8px; }
+    .team-card span { font-size: 13px; font-weight: 700; display: block; padding: 0 6px; }
+
+    /* Badges row */
+    .badges-row {
+      margin-top: 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+    }
+    .badges-row img { height: 54px; width: auto; border-radius: 4px; background: #fff; padding: 4px; border: 1px solid var(--line); }
+
+    /* FAQ + Quote */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+    @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+    .faq-item { border-bottom: 1px solid var(--line); padding: 16px 0; }
+    .faq-item:first-child { padding-top: 0; }
+    .faq-q { font-weight: 700; font-size: 16px; margin: 0 0 6px; color: var(--ink); }
+    .faq-a { margin: 0; font-size: 14px; color: var(--muted); }
+
+    .quote-box {
+      background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--r); padding: 28px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 5px; }
+    .field input, .field textarea {
+      width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 6px;
+      font-family: var(--font-body); font-size: 15px; background: var(--bg-page);
+    }
+    .field input:focus, .field textarea:focus { outline: 2px solid var(--brand-blue); background: #fff; }
+
+    /* Footer */
+    footer {
+      background: var(--bg-dark); color: #d6d4cc; padding: 40px 0; font-size: 14px;
+    }
+    .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; }
+
+    /* Sticky Mobile Bar */
+    .mobile-bar {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: var(--bg-card); border-top: 1px solid var(--line); padding: 10px 14px; gap: 10px;
+    }
+    @media (max-width: 640px) {
+      body { padding-bottom: 68px; }
+      .mobile-bar { display: grid; grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-note">
+    Website Restoration Concept for <strong>Barbare's Concrete Company</strong> — Mobile-ready, HTTPS-ready preview
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-top">
+      <a href="#top" class="brand-title">Barbare's Concrete</a>
+      <div class="header-contact">
+        <a href="tel:+19198419000" class="phone-link">(919) 841-9000</a>
+        <a href="#quotes" class="btn btn-primary" style="min-height:40px;padding:0 16px;font-size:14px;">Free Estimate</a>
+        <button class="menu-btn" type="button" onclick="document.getElementById('nav-bar').classList.toggle('is-open')">Menu</button>
+      </div>
+    </div>
+    <nav class="nav-bar" id="nav-bar">
+      <div class="wrap">
+        <ul class="nav-list">
+          <li><a href="#top">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#faq">FAQ's</a></li>
+          <li><a href="#quotes">Quotes</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Raleigh's Driveway Specialists Since 1985</p>
+            <h1>Concrete Driveways in Raleigh, NC</h1>
+            <p class="muted" style="margin: 14px 0 22px; font-size: 17px;">
+              Residential driveway replacements, concrete repairs, sidewalks, and patios built with 4000 PSI fiber-reinforced concrete and backed by a 7-year structural settling warranty.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:12px;">
+              <a href="#quotes" class="btn btn-primary">Request a Free Estimate</a>
+              <a href="tel:+19198419000" class="btn btn-outline">Call (919) 841-9000</a>
+            </div>
+          </div>
+          <div class="hero-photo">
+            <img src="img/photo_6.jpg" alt="Concrete driveway installed by Barbare's Concrete in Raleigh" />
+          </div>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <strong>4.9 ★ Google Rating</strong>
+            <span>42 verified local reviews</span>
+          </div>
+          <div class="trust-item">
+            <strong>Since 1985</strong>
+            <span>Over 40 years in Raleigh</span>
+          </div>
+          <div class="trust-item">
+            <strong>7-Year Warranty</strong>
+            <span>Structural settling coverage</span>
+          </div>
+          <div class="trust-item">
+            <strong>$0 Deposit</strong>
+            <span>Pay in full upon completion</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section section-white">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Services</p>
+          <h2>Residential Concrete Flatwork</h2>
+          <p class="muted" style="margin:8px 0 0;">
+            Every estimate includes complete removal, hauling, grading, forming, pouring, and finishing unless otherwise stated.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <img src="img/photo_11.jpg" alt="Concrete driveway replacement in Raleigh" />
+            <div class="service-card__body">
+              <h3>Driveway Replacements &amp; Repairs</h3>
+              <p class="muted" style="margin:0;">
+                Full tear-out of cracked asphalt or concrete and pouring of new 4000 PSI Fiber-Ad reinforced residential driveways, typically completed in 1–2 days.
+              </p>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <img src="img/photo_12.jpg" alt="Concrete sidewalks, patios and decorative concrete" />
+            <div class="service-card__body">
+              <h3>Sidewalks, Patios &amp; Decorative Concrete</h3>
+              <p class="muted" style="margin:0;">
+                Clean residential walkways, backyard concrete patios, and decorative finishes completed alongside your driveway project.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="specs-banner">
+          <div>
+            <strong>4000 PSI + Fiber-Ad</strong>
+            <p>High compressive strength mix with synthetic fiber reinforcement on every pour.</p>
+          </div>
+          <div>
+            <strong>7-Year Settling Warranty</strong>
+            <p>Written coverage against negative vertical slab displacement.</p>
+          </div>
+          <div>
+            <strong>No Upfront Deposit</strong>
+            <p>All estimates are free, and payment in full is due only after job completion.</p>
+          </div>
+        </div>
+
+        <p class="scope-note">
+          *Note: Barbare's Concrete specializes strictly in residential flatwork and does not perform structural work including footings, walls, or piers.
+        </p>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Gallery</p>
+          <h2>Recent Raleigh Driveways</h2>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item"><img src="img/photo_15.jpg" alt="Concrete driveway project in Raleigh NC" /></div>
+          <div class="gallery-item"><img src="img/photo_16.jpg" alt="Residential concrete driveway replacement" /></div>
+          <div class="gallery-item"><img src="img/photo_17.jpg" alt="Finished concrete driveway" /></div>
+          <div class="gallery-item"><img src="img/photo_19.jpg" alt="Concrete garage apron and driveway" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT US -->
+    <section id="about" class="section section-white">
+      <div class="wrap">
+        <div class="about-grid">
+          <div>
+            <p class="eyebrow">About Us</p>
+            <h2>Serving Raleigh Homeowners Since 1985</h2>
+            <p class="muted" style="margin:14px 0;">
+              Barbare's Concrete has been operating in the Greater Raleigh area since 1985. Working directly with homeowners for decades, we dedicate time and attention to every phase of the job — from preparing the subgrade to cutting control joints — so your concrete stays durable and attractive for years.
+            </p>
+            <p style="margin:0; font-size:15px;">
+              <strong>Leadership:</strong> Eric Bolay (Present Owner / Operator) · Pat Barbare (Co-Founder) · Ron Barbare
+            </p>
+            <div class="badges-row">
+              <img src="img/photo_5.jpg" alt="BBB Accredited Business" />
+              <img src="img/photo_4.jpg" alt="Angie's List Super Service Award" />
+            </div>
+          </div>
+
+          <div class="team-photos">
+            <div class="team-card">
+              <img src="img/photo_7.jpg" alt="Barbare's Concrete leadership" />
+              <span>Leadership</span>
+            </div>
+            <div class="team-card">
+              <img src="img/photo_9.jpg" alt="Barbare's Concrete team" />
+              <span>Management</span>
+            </div>
+            <div class="team-card">
+              <img src="img/photo_10.jpg" alt="Barbare's Concrete family" />
+              <span>Est. 1985</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & QUOTES -->
+    <section id="quotes" class="section">
+      <div class="wrap two-col">
+        <div id="faq">
+          <p class="eyebrow">FAQ's</p>
+          <h2 style="margin-bottom:20px;">Frequently Asked Questions</h2>
+
+          <div class="faq-item">
+            <p class="faq-q">Can you give a ballpark price over the phone or internet?</p>
+            <p class="faq-a">Every job site has unique subgrade, access, and grading factors. The most accurate way is an on-site visit so we can prepare a formal written estimate — all estimates are 100% free.</p>
+          </div>
+          <div class="faq-item">
+            <p class="faq-q">Why does new concrete look spotty during the first few days?</p>
+            <p class="faq-a">That is normal during curing as the cement hydrates faster than the surrounding aggregate. Color variations typically even out within 28 days once fully cured.</p>
+          </div>
+          <div class="faq-item">
+            <p class="faq-q">When can I walk or drive on my new driveway?</p>
+            <p class="faq-a">You can walk on it the very next morning. Concrete reaches 75%–85% of its structural strength in 72 hours, at which point it is safe for vehicles.</p>
+          </div>
+          <div class="faq-item">
+            <p class="faq-q">Do you pour concrete in the Winter?</p>
+            <p class="faq-a">Yes. Raleigh's mild winters allow year-round pouring, and we use heat-generating additives during colder months to ensure proper set times and curing.</p>
+          </div>
+          <div class="faq-item">
+            <p class="faq-q">How long does a driveway replacement take?</p>
+            <p class="faq-a">Most residential projects take 1 to 2 days from tear-out to final finish (3+ days only for very large multi-task projects).</p>
+          </div>
+        </div>
+
+        <div class="quote-box">
+          <p class="eyebrow">Free Estimates</p>
+          <h2 style="margin-bottom:8px;">Request a Quote</h2>
+          <p class="muted" style="margin:0 0 20px; font-size:14px;">
+            Call <a href="tel:+19198419000" style="font-weight:700;">(919) 841-9000</a> or send your project details below. We typically respond within 24–48 hours.
+          </p>
+          <form onsubmit="event.preventDefault(); document.getElementById('q-status').textContent='Preview mode: on your live domain, this sends directly to barbaresconcrete@gmail.com.';">
+            <div class="field"><label for="q-name">Your Name</label><input id="q-name" type="text" required /></div>
+            <div class="field"><label for="q-phone">Phone Number</label><input id="q-phone" type="tel" required /></div>
+            <div class="field"><label for="q-email">Email</label><input id="q-email" type="email" /></div>
+            <div class="field"><label for="q-addr">Raleigh Street Address</label><input id="q-addr" type="text" /></div>
+            <div class="field"><label for="q-msg">Project Details (Driveway replacement, repair, patio...)</label><textarea id="q-msg" rows="3"></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Request Free Estimate</button>
+            <p id="q-status" class="muted" style="font-size:13px; margin:10px 0 0;"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <div class="brand-title" style="color:#ffffff;font-size:20px;margin-bottom:6px;">Barbare's Concrete</div>
+        <div>8613 Churchdown Ct, Raleigh, NC 27613 · <a href="tel:+19198419000">(919) 841-9000</a> · barbaresconcrete@gmail.com</div>
+      </div>
+      <div>© 2026 Barbare's Concrete Company · Restored Concept Preview</div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:+19198419000" class="btn btn-outline">Call Now</a>
+    <a href="#quotes" class="btn btn-primary">Free Quote</a>
+  </div>
+
+</body>
+</html>
